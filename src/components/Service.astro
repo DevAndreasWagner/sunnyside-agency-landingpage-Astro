@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import Egg from "../assets/img/mobile/image-transform.jpg";
+import Cup from "../assets/img/mobile/image-stand-out.jpg";
+---
+
+<div class="">
+    <section class="">
+        <Image src={Egg} alt="" class="" />
+        <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
+            <h2 class="font-black text-3xl">Transform your brand</h2>
+            <p class="text-grey-550">
+                We are a full-service creative agency specializing in helping
+                brands grow fast. Engage your clients through compelling visuals
+                that do most of the marketing for you.
+            </p>
+            <a
+                href="/"
+                class="font-black cursor-pointer hover:underline hover:decoration-yellow-500 hover:decoration-4"
+            >
+                LEARN MORE
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <Image src={Cup} alt="" class="" />
+        <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
+            <h2 class="font-black text-3xl">Stand out to the right audience</h2>
+            <p class="text-grey-550">
+                Using a collaborative formula of designers, researchers,
+                photographers, videographers, and copywriters, we’ll build and
+                extend your brand in digital places.
+            </p>
+            <a
+                href="/"
+                class="font-black cursor-pointer hover:underline hover:decoration-red-400 hover:decoration-4"
+            >
+                LEARN MORE
+            </a>
+        </div>
+    </section>
+
+    <section>
+        
+    </section>
+</div>
+<style>
+    h2,
+    a {
+        font-family: "Fraunces";
+    }
+
+    p {
+        font-family: "Barlow";
+    }
+</style>
