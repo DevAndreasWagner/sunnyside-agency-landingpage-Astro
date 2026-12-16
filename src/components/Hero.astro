@@ -1,0 +1,55 @@
+---
+import { Picture } from "astro:assets";
+import ImgDesk from "../assets/img/desktop/image-header.jpg";
+import ImgMob from "../assets/img/mobile/image-header.jpg";
+import Arrow from "../assets/img/icon-arrow-down.svg";
+import { Image } from "astro:assets";
+
+---
+
+    <section class="relative">
+        <Picture src={ImgMob} class="mobile md:hidden" alt="" />
+        <Picture
+            src={ImgDesk}
+            class="hidden md:inline w-full h-auto"
+            alt="Hero Image"
+        />
+        <div class="heroText absolute w-full top-[20%] md:top-[25%] xl:top-[25%] gap-20 md:gap-15 2xl:gap-25 px-4 text-center flex flex-col justify-center items-center">
+            <h1 class="relative text-5xl md:text-3xl lg:text-5xl 2xl:text-6xl text-center font-bold text-white tracking-[0.1em]">
+                WE ARE CREATIVES
+            </h1>
+            <Image src={Arrow} format={"svg"} class="img w-[10%] md:w-[3%]" alt="" />
+    </div>
+    </section>
+    
+
+<style>
+    h1 {
+        font-family: "Fraunces";
+        
+    }
+
+    @media (min-width: 460px) {
+        .heroText {
+            
+        }
+
+        h1 {
+            letter-spacing: 0.25em;
+        }
+    } 
+
+     @media (min-width: 520px) {
+
+
+        h1 {
+            padding: 0 2rem;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .heroText {
+        
+        }
+    } 
+</style>
