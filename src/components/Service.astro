@@ -2,13 +2,17 @@
 import { Image } from "astro:assets";
 import Egg from "../assets/img/mobile/image-transform.jpg";
 import Cup from "../assets/img/mobile/image-stand-out.jpg";
+import GraphMobile from "../assets/img/mobile/image-graphic-design.jpg";
+import GraphDesktop from "../assets/img/desktop/image-graphic-design.jpg";
+import PhotoMobile from "../assets/img/mobile/image-photography.jpg";
+import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
 ---
 
 <div class="">
     <section class="">
         <Image src={Egg} alt="" class="" />
         <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
-            <h2 class="font-black text-3xl">Transform your brand</h2>
+            <h3 class="font-black text-3xl">Transform your brand</h3>
             <p class="text-grey-550">
                 We are a full-service creative agency specializing in helping
                 brands grow fast. Engage your clients through compelling visuals
@@ -26,7 +30,7 @@ import Cup from "../assets/img/mobile/image-stand-out.jpg";
     <section>
         <Image src={Cup} alt="" class="" />
         <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
-            <h2 class="font-black text-3xl">Stand out to the right audience</h2>
+            <h3 class="font-black text-3xl">Stand out to the right audience</h3>
             <p class="text-grey-550">
                 Using a collaborative formula of designers, researchers,
                 photographers, videographers, and copywriters, we’ll build and
@@ -41,17 +45,42 @@ import Cup from "../assets/img/mobile/image-stand-out.jpg";
         </div>
     </section>
 
-    <section>
-        
+    <section class="relative">
+        <Image src={GraphMobile} alt="" class="md:hidden w-full h-auto s" />
+        <Image src={GraphDesktop} alt="" class="hidden md:block" />
+        <section class="graph absolute top-[65%] grid grid-cols-1 text-center px-3 gap-6">
+            <h3 class="relative font-black text-3xl">Graphic Design</h3>
+            <p class="relative">
+                Great design makes you memorable. We deliver artwork that
+                underscores your brand message and captures potential clients’
+                attention.
+            </p>
+        </section>
+    </section>
+    <section class="relative">
+        <Image src={PhotoMobile} alt="" class="md:hidden" />
+        <Image src={PhotoDesktop} alt="" class="hidden md:block" />
+        <section class="photo absolute top-[65%] grid grid-cols-1 text-center px-3 gap-6">
+            <h3 class="relative font-black text-3xl">Photography</h3>
+            <p class="relative">
+                Increase your credibility by getting the most stunning,
+                high-quality photos that improve your business image.
+            </p>
+        </section>
     </section>
 </div>
 <style>
-    h2,
+    h3,
     a {
         font-family: "Fraunces";
     }
 
     p {
         font-family: "Barlow";
+    }
+
+    .photo, .graph {
+        font-family: "Barlow";
+        color: var(--color-grey-600);
     }
 </style>
