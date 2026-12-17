@@ -8,12 +8,11 @@ import PhotoMobile from "../assets/img/mobile/image-photography.jpg";
 import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
 ---
 
-<div class="">
-    <section class="">
-        <Image src={Egg} alt="" class="" />
-        <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
-            <h3 class="font-black text-3xl">Transform your brand</h3>
-            <p class="text-grey-550">
+    <section class="mx-auto flex flex-col w-full max-w-[1280px] sm:flex sm:flex-row-reverse sm:items-center">
+        <Image src={Egg} alt="" class="sm:w-[50%]" />
+        <div class="w-full flex flex-col justify-center text-center sm:text-start p-[10%] xl:p-[15%] gap-4">
+            <h3 class="font-black text-2xl">Transform your brand</h3>
+            <p class="text-grey-550 text-xs">
                 We are a full-service creative agency specializing in helping
                 brands grow fast. Engage your clients through compelling visuals
                 that do most of the marketing for you.
@@ -27,11 +26,11 @@ import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
         </div>
     </section>
 
-    <section>
-        <Image src={Cup} alt="" class="" />
-        <div class="w-full flex flex-col text-center px-6 py-12 gap-4">
-            <h3 class="font-black text-3xl">Stand out to the right audience</h3>
-            <p class="text-grey-550">
+    <section class="mx-auto flex flex-col w-full max-w-[1280px] sm:flex flex-row">
+        <Image src={Cup} alt="" class="sm:w-[50%]" />
+        <div class="w-full flex flex-col justify-center text-center sm:text-start p-[10%] xl:p-[15%] gap-4">
+            <h3 class="font-black text-2xl">Stand out to the right audience</h3>
+            <p class="text-grey-550 text-xs">
                 Using a collaborative formula of designers, researchers,
                 photographers, videographers, and copywriters, we’ll build and
                 extend your brand in digital places.
@@ -45,30 +44,32 @@ import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
         </div>
     </section>
 
-    <section class="relative">
-        <Image src={GraphMobile} alt="" class="md:hidden w-full h-auto s" />
-        <Image src={GraphDesktop} alt="" class="hidden md:block" />
-        <section class="graph absolute top-[65%] grid grid-cols-1 text-center px-3 gap-6">
-            <h3 class="relative font-black text-3xl">Graphic Design</h3>
-            <p class="relative">
-                Great design makes you memorable. We deliver artwork that
-                underscores your brand message and captures potential clients’
-                attention.
-            </p>
+    <div class="mx-auto flex flex-col sm:flex-row w-full max-w-[1280px]">
+        <section class="relative">
+            <Image src={GraphMobile} alt="" class="sm:hidden" />
+            <Image src={GraphDesktop} alt="" class="hidden sm:block w-full" />
+            <section class="graph absolute top-[65%] sm:top-[30%] md:top-[40%] grid grid-cols-1 text-center p-[10%] sm:p-[20%] gap-6">
+                <h3 class="relative font-black text-3xl sm:text-xl">Graphic Design</h3>
+                <p class="relative sm:text-xs">
+                    Great design makes you memorable. We deliver artwork that
+                    underscores your brand message and captures potential
+                    clients’ attention.
+                </p>
+            </section>
         </section>
-    </section>
-    <section class="relative">
-        <Image src={PhotoMobile} alt="" class="md:hidden" />
-        <Image src={PhotoDesktop} alt="" class="hidden md:block" />
-        <section class="photo absolute top-[65%] grid grid-cols-1 text-center px-3 gap-6">
-            <h3 class="relative font-black text-3xl">Photography</h3>
-            <p class="relative">
-                Increase your credibility by getting the most stunning,
-                high-quality photos that improve your business image.
-            </p>
+        <section class="relative ">
+            <Image src={PhotoMobile} alt="" class="sm:hidden" />
+            <Image src={PhotoDesktop} alt="" class="hidden sm:block w-full" />
+            <section class="photo absolute top-[65%] sm:top-[30%] md:top-[40%] grid grid-cols-1 text-center p-[10%] sm:p-[20%] gap-6">
+                <h3 class="relative font-black text-3xl sm:text-xl">Photography</h3>
+                <p class="relative sm:text-xs">
+                    Increase your credibility by getting the most stunning,
+                    high-quality photos that improve your business image.
+                </p>
+            </section>
         </section>
-    </section>
-</div>
+    </div>
+
 <style>
     h3,
     a {
@@ -79,7 +80,8 @@ import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
         font-family: "Barlow";
     }
 
-    .photo, .graph {
+    .photo,
+    .graph {
         font-family: "Barlow";
         color: var(--color-grey-600);
     }
