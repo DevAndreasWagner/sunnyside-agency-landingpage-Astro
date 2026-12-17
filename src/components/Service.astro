@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import Egg from "../assets/img/mobile/image-transform.jpg";
+import Cup from "../assets/img/mobile/image-stand-out.jpg";
+import GraphMobile from "../assets/img/mobile/image-graphic-design.jpg";
+import GraphDesktop from "../assets/img/desktop/image-graphic-design.jpg";
+import PhotoMobile from "../assets/img/mobile/image-photography.jpg";
+import PhotoDesktop from "../assets/img/desktop/image-photography.jpg";
+---
+
+    <section class="mx-auto flex flex-col w-full max-w-[1440px] sm:flex sm:flex-row-reverse">
+        <Image src={Egg} alt="" class="sm:w-[50%]" />
+        <div class="w-full flex flex-col justify-center text-center sm:text-start p-[20%] sm:p-[10%] xl:p-[10%] gap-4">
+            <h3 class="font-black text-2xl">Transform your brand</h3>
+            <p class="text-grey-550 text-xs">
+                We are a full-service creative agency specializing in helping
+                brands grow fast. Engage your clients through compelling visuals
+                that do most of the marketing for you.
+            </p>
+            <a
+                href="/"
+                class="font-black cursor-pointer underline decoration-yellow-100 decoration-4 hover:underline hover:decoration-yellow-500 hover:decoration-4"
+            >
+                LEARN MORE
+            </a>
+        </div>
+    </section>
+
+    <section class="mx-auto flex flex-col w-full max-w-[1440px] sm:flex sm:flex-row">
+        <Image src={Cup} alt="" class="sm:w-[50%]" />
+        <div class="w-full flex flex-col justify-center text-center sm:text-start p-[20%] sm:p-[10%] md:p-[8%] xl:p-[10%] gap-4">
+            <h3 class="font-black text-2xl">Stand out to the right audience</h3>
+            <p class="text-grey-550 text-xs">
+                Using a collaborative formula of designers, researchers,
+                photographers, videographers, and copywriters, we’ll build and
+                extend your brand in digital places.
+            </p>
+            <a
+                href="/"
+                class="font-black cursor-pointer underline decoration-red-100 decoration-4 hover:underline hover:decoration-red-400 hover:decoration-4"
+            >
+                LEARN MORE
+            </a>
+        </div>
+    </section>
+
+    <div class="mx-auto flex flex-col sm:flex-row w-full max-w-[1440px]">
+        <section class="relative">
+            <Image src={GraphMobile} alt="" class="sm:hidden" />
+            <Image src={GraphDesktop} alt="" class="hidden sm:block w-full" />
+            <section class="graph absolute top-[60%] sm:top-[30%] md:top-[40%] grid grid-cols-1 text-center p-[10%] sm:p-[20%] gap-6 sm:gap-[30%]">
+                <h3 class="relative font-black text-3xl sm:text-xl">Graphic Design</h3>
+                <p class="relative sm:text-xs">
+                    Great design makes you memorable. We deliver artwork that
+                    underscores your brand message and captures potential
+                    clients’ attention.
+                </p>
+            </section>
+        </section>
+        <section class="relative ">
+            <Image src={PhotoMobile} alt="" class="sm:hidden" />
+            <Image src={PhotoDesktop} alt="" class="hidden sm:block w-full" />
+            <section class="photo absolute top-[60%] sm:top-[30%] md:top-[40%] grid grid-cols-1 text-center p-[10%] sm:p-[20%] gap-[20%] sm:gap-[30%]">
+                <h3 class="relative font-black text-3xl sm:text-xl">Photography</h3>
+                <p class="relative sm:text-xs">
+                    Increase your credibility by getting the most stunning,
+                    high-quality photos that improve your business image.
+                </p>
+            </section>
+        </section>
+    </div>
+
+<style>
+    h3,
+    a {
+        font-family: "Fraunces";
+    }
+
+    p {
+        font-family: "Barlow";
+    }
+
+    .photo,
+    .graph {
+        font-family: "Barlow";
+        color: var(--color-grey-600);
+    }
+</style>
