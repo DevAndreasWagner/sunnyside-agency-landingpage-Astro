@@ -1,11 +1,9 @@
 ---
 import Logo from "../assets/img/logo.svg";
 import Burger from "../assets/img/icon-hamburger.svg";
-
-
 ---
 
-<nav class="absolute inset-x-0 top-0 z-50 h-20 px-6 sm:px-16">
+<nav class="absolute inset-x-0 top-0 z-50 h-20 px-6">
     <section class="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between">
         <a href="/">
             <img src={Logo.src} alt="Sunnyside Logo" />
@@ -13,9 +11,15 @@ import Burger from "../assets/img/icon-hamburger.svg";
 
         <!-- Desktop -->
         <div class="hidden md:flex items-center text-white text-sm">
-            <a href="/about" class="py-2 px-6 hover:opacity-70 transition">About</a>
-            <a href="/services" class="py-2 px-6 hover:opacity-70 transition">Services</a>
-            <a href="/projects" class="py-2 px-6 hover:opacity-70 transition">Projects</a>
+            <a href="/about" class="py-2 px-6 hover:opacity-70 transition">
+                About
+            </a>
+            <a href="/services" class="py-2 px-6 hover:opacity-70 transition">
+                Services
+            </a>
+            <a href="/projects" class="py-2 px-6 hover:opacity-70 transition">
+                Projects
+            </a>
             <a
                 href="/contact"
                 class="ml-2 py-3 px-6 rounded-full bg-white/20 font-serif font-bold uppercase tracking-wide
@@ -41,12 +45,18 @@ import Burger from "../assets/img/icon-hamburger.svg";
     <!-- Mobile: Menü -->
     <section
         id="mobile-menu"
-        class="mobile-menu hidden md:hidden absolute top-[5.5rem] inset-x-6 flex-col items-center gap-6 bg-[#fffaf6] py-8
+        class="mobile-menu hidden md:hidden absolute top-[5.5rem] inset-x-6 flex-col items-center gap-6 bg-white py-8
                text-lg font-semibold text-slate-500"
     >
-        <a href="/about" class="hover:text-slate-800 transition">About</a>
-        <a href="/services" class="hover:text-slate-800 transition">Services</a>
-        <a href="/projects" class="hover:text-slate-800 transition">Projects</a>
+        <a href="/about" class="hover:text-slate-800 transition">
+            About
+        </a>
+        <a href="/services" class="hover:text-slate-800 transition">
+            Services
+        </a>
+        <a href="/projects" class="hover:text-slate-800 transition">
+            Projects
+        </a>
         <a
             href="/contact"
             class="rounded-full bg-yellow-400 px-8 py-4 font-serif font-bold uppercase text-slate-900
@@ -60,7 +70,18 @@ import Burger from "../assets/img/icon-hamburger.svg";
 <style>
     /* Abgeschnittene Ecke oben rechts */
     .mobile-menu {
-        clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+        position: absolute; /* oder relative, falls es bei dir schon positioniert ist */
+    }
+
+    .mobile-menu::before {
+        content: "";
+        position: absolute;
+        top: -2rem;
+        right: 0;
+        width: 2rem;
+        height: 2rem;
+        background: inherit;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
     }
 </style>
 
@@ -72,7 +93,10 @@ import Burger from "../assets/img/icon-hamburger.svg";
         menu?.classList.toggle("hidden", !open);
         menu?.classList.toggle("flex", open);
         toggle?.setAttribute("aria-expanded", String(open));
-        toggle?.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+        toggle?.setAttribute(
+            "aria-label",
+            open ? "Menü schließen" : "Menü öffnen",
+        );
     }
 
     toggle?.addEventListener("click", () => {
@@ -81,6 +105,6 @@ import Burger from "../assets/img/icon-hamburger.svg";
 
     // Menü schließen, wenn ein Link geklickt wird
     menu?.querySelectorAll("a").forEach((link) =>
-        link.addEventListener("click", () => setMenu(false))
+        link.addEventListener("click", () => setMenu(false)),
     );
 </script>
