@@ -1,23 +1,27 @@
 ---
 import Logo from "../assets/img/logo.svg";
 import Burger from "../assets/img/icon-hamburger.svg";
-
-
 ---
 
-<nav class="absolute inset-x-0 top-0 z-50 h-20 px-6 sm:px-16">
-    <section class="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between">
+<nav class="fixed inset-x-0 top-0 z-50 h-20 px-6 transition-[padding,background-color,backdrop-filter] duration-500 ease-out">
+    <section class="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between ">
         <a href="/">
             <img src={Logo.src} alt="Sunnyside Logo" />
         </a>
 
         <!-- Desktop -->
         <div class="hidden md:flex items-center text-white text-sm">
-            <a href="/about" class="py-2 px-6 hover:opacity-70 transition">About</a>
-            <a href="/services" class="py-2 px-6 hover:opacity-70 transition">Services</a>
-            <a href="/projects" class="py-2 px-6 hover:opacity-70 transition">Projects</a>
+            <a href="#about" class="py-2 px-6 hover:opacity-70 transition">
+                About
+            </a>
+            <a href="#services" class="py-2 px-6 hover:opacity-70 transition">
+                Services
+            </a>
+            <a href="#projects" class="py-2 px-6 hover:opacity-70 transition">
+                Projects
+            </a>
             <a
-                href="/contact"
+                href="#contact"
                 class="ml-2 py-3 px-6 rounded-full bg-white/20 font-serif font-bold uppercase tracking-wide
                        hover:bg-white hover:text-black transition"
             >
@@ -41,14 +45,27 @@ import Burger from "../assets/img/icon-hamburger.svg";
     <!-- Mobile: Menü -->
     <section
         id="mobile-menu"
-        class="mobile-menu hidden md:hidden absolute top-[5.5rem] inset-x-6 flex-col items-center gap-6 bg-[#fffaf6] py-8
+        class="nav mobile-menu hidden md:hidden absolute top-[5.5rem] inset-x-6 flex-col items-center gap-6 bg-white py-8
                text-lg font-semibold text-slate-500"
     >
-        <a href="/about" class="hover:text-slate-800 transition">About</a>
-        <a href="/services" class="hover:text-slate-800 transition">Services</a>
-        <a href="/projects" class="hover:text-slate-800 transition">Projects</a>
+        <a href="#about" class="hover:text-slate-800 transition">
+            About
+        </a>
         <a
-            href="/contact"
+            href="#services"
+            class="hover:text-slate-800 transition"
+        >
+            Services
+        </a>
+        <a
+            href="#projects"
+
+            class="hover:text-slate-800 transition"
+        >
+            Projects
+        </a>
+        <a
+            href="#contact"
             class="rounded-full bg-yellow-400 px-8 py-4 font-serif font-bold uppercase text-slate-900
                    hover:bg-yellow-300 transition"
         >
@@ -58,21 +75,41 @@ import Burger from "../assets/img/icon-hamburger.svg";
 </nav>
 
 <style>
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+    }
+
     /* Abgeschnittene Ecke oben rechts */
     .mobile-menu {
-        clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+        position: absolute; /* oder relative, falls es bei dir schon positioniert ist */
+    }
+
+    .mobile-menu::before {
+        content: "";
+        position: absolute;
+        top: -2rem;
+        right: 0;
+        width: 2rem;
+        height: 2rem;
+        background: inherit;
+        clip-path: polygon(100% 0, 100% 100%, 0 100%);
     }
 </style>
 
 <script>
     const toggle = document.getElementById("menu-toggle");
     const menu = document.getElementById("mobile-menu");
+    const nav = document.querySelector("nav");
 
     function setMenu(open: boolean) {
         menu?.classList.toggle("hidden", !open);
         menu?.classList.toggle("flex", open);
         toggle?.setAttribute("aria-expanded", String(open));
-        toggle?.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+        toggle?.setAttribute(
+            "aria-label",
+            open ? "Menü schließen" : "Menü öffnen",
+        );
     }
 
     toggle?.addEventListener("click", () => {
@@ -81,6 +118,17 @@ import Burger from "../assets/img/icon-hamburger.svg";
 
     // Menü schließen, wenn ein Link geklickt wird
     menu?.querySelectorAll("a").forEach((link) =>
-        link.addEventListener("click", () => setMenu(false))
+        link.addEventListener("click", () => setMenu(false)),
     );
+
+    function updateNav() {
+        const scrolled = window.scrollY > 20;
+        nav?.classList.toggle("bg-black/20", scrolled);
+        nav?.classList.toggle("backdrop-blur-xs", scrolled);
+        nav?.classList.toggle("px-12", scrolled);
+        
+    }
+
+    window.addEventListener("scroll", updateNav, { passive: true });
+    updateNav();
 </script>
