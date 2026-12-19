@@ -1,0 +1,35 @@
+---
+
+import { Image } from "astro:assets";
+import mobMilk from "../assets/img/mobile/image-gallery-milkbottles.jpg"
+import deskMilk from "../assets/img/desktop/image-gallery-milkbottles.jpg"
+import mobOrange from "../assets/img/mobile/image-gallery-orange.jpg";
+import deskOrange from "../assets/img/desktop/image-gallery-orange.jpg";
+import mobCone from "../assets/img/mobile/image-gallery-cone.jpg";
+import deskCone from "../assets/img/desktop/image-gallery-cone.jpg";
+import mobSug from "../assets/img/mobile/image-gallery-sugar-cubes.jpg";
+import deskSug from "../assets/img/desktop/image-gallery-sugarcubes.jpg";
+---
+
+<section class="grid grid-cols-2 md:flex mx-auto w-full max-w-[1440px]">
+    <div>
+        <Image src={mobMilk} alt="" class="md:hidden"/>
+        <Image src={deskMilk} alt="" class="hidden md:block"/>
+    </div>
+
+    <div>
+        <Image src={mobOrange} alt="" class="md:hidden"/>
+        <Image src={deskOrange} alt="" class="hidden md:block"/>
+    </div>
+
+    <div>
+        <Image src={mobCone} alt="" class="md:hidden"/>
+        <Image src={deskCone} alt="" class="hidden md:block"/>
+    </div>
+
+    <div>
+        <Image src={mobSug} alt="" class="md:hidden"/>
+        <Image src={deskSug} alt="" class="hidden md:block"/>
+    </div>
+    
+</section>
