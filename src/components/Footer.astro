@@ -1,16 +1,15 @@
 ---
-import { Image } from "astro:assets";
 import Facebook from "../assets/img/icon-facebook.svg";
 import Insta from "../assets/img/icon-instagram.svg";
 import Twitter from "../assets/img/icon-twitter.svg";
 import Pinterest from "../assets/img/icon-pinterest.svg";
-import logo from "../assets/img/logo.svg";
+import Logo from "../assets/img/logo.svg";
 ---
 
 <footer class="mx-auto w-full max-w-[1440px] bg-green-500/90 flex flex-col items-center justify-center py-8 gap-8">
     <section class="flex flex-col justify-center items-center py-[10%] md:py-6 gap-8">
-        <a href="#hero" class="">
-            <Image src={logo} alt="" class="foLogo" />
+        <a href="#hero" aria-label="Sunnyside Logo" class="text-green-800 transition-colors">
+            <Logo  class="w-auto " />
         </a>
 
         <div class="flex justify-around gap-8 font-barlow text-green-800">
@@ -24,32 +23,32 @@ import logo from "../assets/img/logo.svg";
                 Projects
             </a>
         </div>
-        <div class="flex gap-4">
+        <div class="flex gap-4 mt-8">
             <a
                 href="/"
                 aria-label="Facebook"
-                class="group text-green-800 hover:text-white transition-colors"
+                class="text-green-800 hover:text-white transition-colors"
             >
                 <Facebook class="w-5 h-5" />
             </a>
             <a
                 href="/"
                 aria-label="Instagram"
-                class="group text-green-800 hover:text-white transition-colors"
+                class=" text-green-800 hover:text-white transition-colors"
             >
                 <Insta class="w-5 h-5" />
             </a>
             <a
                 href="/"
                 aria-label="Twitter"
-                class="group text-green-800 hover:text-white transition-colors"
+                class="text-green-800 hover:text-white transition-colors"
             >
                 <Twitter class="w-5 h-5" />
             </a>
             <a
                 href="/"
                 aria-label="Pinterest"
-                class="group text-green-800 hover:text-white transition-colors"
+                class="text-green-800 hover:text-white transition-colors"
             >
                 <Pinterest class="w-5 h-5" />
             </a>
